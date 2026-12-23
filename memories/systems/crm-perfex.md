@@ -27,7 +27,7 @@ Gọi API ❌ · truy vấn CSDL ❌ · kiểm tích hợp ❌ · Activity Log �
 ## Nâng cấp lên Perfex 3.4.2 (CI đỏ từ 19-12-2026)
 - Tên hệ thống: `CRM - Anh Tester Demo` (hằng `CRM_NAME` trong `crm-base.page.ts`). `Forgot Password?` nằm trên ô Password. Ảnh đại diện ở đầu menu trái, không còn ở `#header`. Menu Admin còn 13 mục (mất `Subscriptions`).
 - Cookie `autologin`: JSON `{"user_id","key"}`, `key` 64 ký tự hex (trước là PHP serialize, 16 ký tự).
-- Tài khoản `CRM_CUSTOMER_*` không còn đăng nhập được ở `/login` (*"Invalid username or password"*, đo 23-12-2026) → TC_019, TC_020 đỏ ở bước *"Tiền đề"* cho tới khi tạo lại khách hàng.
+- Nâng cấp làm mất tài khoản khách hàng `CRM_CUSTOMER_*` (*"Invalid username or password"* ở `/login`); user tạo lại 23-12-2026, TC_019, TC_020 đạt. Hai test này đỏ ở bước *"Tiền đề"* → kiểm tra contact khách hàng trong CRM trước, không sửa script.
 
 ## Hành vi bất ngờ đã thấy
 - Root `https://crm.anhtester.com/` **không** có trang chủ công khai — redirect sang `/authentication/login` (cổng khách hàng). Logo trang admin login dẫn về đó.
