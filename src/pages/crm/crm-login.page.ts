@@ -1,5 +1,5 @@
 import type { Cookie, Response } from '@playwright/test';
-import { CrmBasePage } from './crm-base.page';
+import { CRM_NAME, CrmBasePage } from './crm-base.page';
 
 const REMEMBER_COOKIE = 'autologin';
 
@@ -14,7 +14,9 @@ export interface FailedLoginOutcome {
 export class CrmLoginPage extends CrmBasePage {
   protected readonly path = '/admin/authentication';
 
-  readonly logoLink = this.page.getByRole('link', { name: 'Perfex CRM | Anh Tester Demo' });
+  /** Tiêu đề tab của trang đăng nhập khu quản trị */
+  readonly loginPageTitle = `${CRM_NAME} - Login`;
+  readonly logoLink = this.page.getByRole('link', { name: CRM_NAME });
   readonly heading = this.page.getByRole('heading', { name: 'Login', level: 1 });
   readonly form = this.page.locator('form');
   readonly emailInput = this.page.getByLabel('Email Address');

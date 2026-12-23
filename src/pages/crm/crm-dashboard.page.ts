@@ -32,8 +32,8 @@ export class CrmDashboardPage extends CrmBasePage {
 
   /** Mục cấp 1 của menu trái — `li` mang class `menu-item-<slug>` (bỏ qua ô logo đầu menu) */
   readonly sideMenuItems = this.page.locator('#side-menu > li[class*="menu-item-"]');
-  /** Ảnh đại diện góc trên bên phải header */
-  readonly profileAvatar = this.page.locator('#header img.staff-profile-image-small');
+  /** Ảnh đại diện trong khối người dùng đầu menu trái (Perfex 3.4 dời từ góc trên bên phải header xuống đây) */
+  readonly profileAvatar = this.page.locator('#menu .sidebar-user-profile img.staff-profile-image-small');
 
   protected async waitUntilLoaded(): Promise<void> {
     await this.profileAvatar.waitFor();

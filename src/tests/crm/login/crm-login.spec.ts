@@ -33,7 +33,7 @@ test.describe('Perfex CRM — Giao diện trang đăng nhập', () => {
         story: 'Giao diện trang đăng nhập',
         description:
           'Kiểm tra trình duyệt sạch mở /admin/authentication thì trang tải thành công (HTTP 200), dừng đúng URL, '
-          + 'tab có tiêu đề "Perfex CRM | Anh Tester Demo - Login" và khối biểu mẫu có tiêu đề "Login".',
+          + 'tab có tiêu đề "CRM - Anh Tester Demo - Login" và khối biểu mẫu có tiêu đề "Login".',
       }),
     },
     async ({ page, crmLoginPage }) => {
@@ -48,7 +48,7 @@ test.describe('Perfex CRM — Giao diện trang đăng nhập', () => {
       await test.step('Assert: Trang tải thành công, đúng URL, đúng tiêu đề tab và tiêu đề biểu mẫu', async () => {
         expect(response?.status(), 'Request tài liệu trang đăng nhập phải trả HTTP 200').toBe(200);
         await expect(page, 'Không được bị chuyển hướng khỏi trang đăng nhập').toHaveURL(crmLoginPage.url);
-        await expect(page, 'Tab trình duyệt phải ghi đúng tiêu đề trang đăng nhập').toHaveTitle('Perfex CRM | Anh Tester Demo - Login');
+        await expect(page, 'Tab trình duyệt phải ghi đúng tiêu đề trang đăng nhập').toHaveTitle(crmLoginPage.loginPageTitle);
         await expect(crmLoginPage.heading, 'Khối biểu mẫu phải có tiêu đề "Login"').toBeVisible();
         await expect(crmLoginPage.body, 'Thẻ body phải mang class login_admin').toHaveClass(/\blogin_admin\b/);
       });
@@ -73,15 +73,17 @@ test.describe('Perfex CRM — Giao diện trang đăng nhập', () => {
         await crmLoginPage.open();
       });
 
-      await test.step('Assert: Mục 1 — đủ 5 thành phần, "Forgot Password?" nằm dưới nút Login', async () => {
+      await test.step('Assert: Mục 1 — đủ 5 thành phần, "Forgot Password?" nằm giữa ô Email và ô Password', async () => {
         await expect(crmLoginPage.emailInput, 'Phải có ô nhập nhãn "Email Address"').toBeVisible();
         await expect(crmLoginPage.passwordInput, 'Phải có ô nhập nhãn "Password"').toBeVisible();
         await expect(crmLoginPage.rememberMeCheckbox, 'Phải có ô tích nhãn "Remember me"').toBeVisible();
         await expect(crmLoginPage.loginButton, 'Phải có nút "Login"').toBeVisible();
         await expect(crmLoginPage.forgotPasswordLink, 'Phải có liên kết "Forgot Password?"').toBeVisible();
-        const loginBox = await crmLoginPage.loginButton.boundingBox();
+        const emailBox = await crmLoginPage.emailInput.boundingBox();
+        const passwordBox = await crmLoginPage.passwordInput.boundingBox();
         const forgotBox = await crmLoginPage.forgotPasswordLink.boundingBox();
-        expect(forgotBox!.y, 'Liên kết "Forgot Password?" phải nằm dưới nút Login').toBeGreaterThan(loginBox!.y);
+        expect(forgotBox!.y, 'Liên kết "Forgot Password?" phải nằm dưới ô Email').toBeGreaterThan(emailBox!.y);
+        expect(forgotBox!.y, 'Liên kết "Forgot Password?" phải nằm trên ô Password, cùng dòng với nhãn').toBeLessThan(passwordBox!.y);
       });
 
       await test.step('Assert: Mục 2–4 — Email có sẵn con trỏ, Remember me rỗng và không bị khoá, nút Login bấm được', async () => {
@@ -225,7 +227,7 @@ test.describe('Perfex CRM — Đăng nhập thành công & Ghi nhớ đăng nh�
         await expect(page, 'Tab trình duyệt phải có chữ Dashboard').toHaveTitle(/Dashboard/);
         await expect(crmLoginPage.errorAlert, 'Không được hiện dải báo lỗi đỏ').toHaveCount(0);
         await expect(crmDashboardPage.sideMenuItems.first(), 'Phải hiện menu điều hướng bên trái').toBeVisible();
-        await expect(crmDashboardPage.profileAvatar, 'Phải hiện ảnh đại diện góc trên bên phải').toBeVisible();
+        await expect(crmDashboardPage.profileAvatar, 'Phải hiện ảnh đại diện ở đầu menu trái').toBeVisible();
         for (const bodyClass of ['app', 'admin', 'dashboard', `user-id-${CRM_ROLES.admin.userId}`]) {
           await expect(crmDashboardPage.body, `Thẻ body phải mang class ${bodyClass}`).toHaveClass(new RegExp(`\\b${bodyClass}\\b`));
         }
@@ -318,7 +320,7 @@ test.describe('Perfex CRM — Đăng nhập thành công & Ghi nhớ đăng nh�
         story: 'Ghi nhớ đăng nhập',
         description:
           'Kiểm tra trình duyệt sạch cookie, tích Remember me rồi đăng nhập Admin thì vào Dashboard và hệ thống '
-          + 'phát hành cookie autologin đúng hình thái, phần key dài 16 ký tự hex. Chỉ kiểm hình thái, không ghi giá trị.',
+          + 'phát hành cookie autologin đúng hình thái, phần key dài 64 ký tự hex. Chỉ kiểm hình thái, không ghi giá trị.',
       }),
     },
     async ({ page, crmLoginPage, crmDashboardPage }) => {
@@ -348,7 +350,7 @@ test.describe('Perfex CRM — Đăng nhập thành công & Ghi nhớ đăng nh�
         const cookie = await crmLoginPage.rememberMeCookie();
         expect(cookie, 'Tích Remember me thì phải có cookie autologin').toBeDefined();
         // So khớp bằng boolean để message lỗi không in giá trị cookie ra report
-        expect(REMEMBER_COOKIE_SHAPE.test(decodeURIComponent(cookie!.value)), 'Cookie autologin phải đúng hình thái, key dài 16 ký tự hex').toBe(true);
+        expect(REMEMBER_COOKIE_SHAPE.test(decodeURIComponent(cookie!.value)), 'Cookie autologin phải đúng hình thái, key dài 64 ký tự hex').toBe(true);
       });
     },
   );
@@ -812,7 +814,7 @@ test.describe('Perfex CRM — Kiểm tra dữ liệu đầu vào & Đăng nhập
 
       await test.step('Assert: Cổng khách hàng đăng nhập thành công — cặp thông tin là đúng', async () => {
         // Tiêu đề tab = tên công ty của khách hàng đang đăng nhập (phụ thuộc dữ liệu) — chấm theo dấu hiệu đã vào trang chủ
-        await expect(page, 'Phải dừng ở trang chủ cổng khách hàng').toHaveURL(crmClientLoginPage.clientHomeUrl);
+        await expect(page, 'Tiền đề: CRM_CUSTOMER_EMAIL / CRM_CUSTOMER_PASSWORD phải đăng nhập được ở cổng /login').toHaveURL(crmClientLoginPage.clientHomeUrl);
         await expect(crmClientLoginPage.clientHomeGreeting, 'Phải thấy lời chào đầu trang chủ cổng khách hàng').toBeVisible();
         await expect(page, 'Không được còn ở trang đăng nhập cổng khách hàng').not.toHaveTitle(crmClientLoginPage.loginPageTitle);
       });
@@ -849,7 +851,7 @@ test.describe('Perfex CRM — Kiểm tra dữ liệu đầu vào & Đăng nhập
       await test.step('Arrange: Đăng nhập cổng khách hàng, xác nhận phiên đang hoạt động', async () => {
         await crmClientLoginPage.open();
         await crmClientLoginPage.login(customer!.email, customer!.password);
-        await expect(page, 'Phiên cổng khách hàng phải đang hoạt động').toHaveURL(crmClientLoginPage.clientHomeUrl);
+        await expect(page, 'Tiền đề: CRM_CUSTOMER_EMAIL / CRM_CUSTOMER_PASSWORD phải đăng nhập được ở cổng /login').toHaveURL(crmClientLoginPage.clientHomeUrl);
       });
 
       await test.step('Act: Gõ thẳng URL danh sách khách hàng của khu quản trị', async () => {

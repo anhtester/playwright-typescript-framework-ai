@@ -7,7 +7,7 @@ const SOURCE = 'crmLogin';
 
 /** Đặc điểm từng vai trò sau khi đăng nhập — `userId` là class `user-id-<n>` trên thẻ body */
 export const CRM_ROLES = {
-  admin: { userId: 2, sideMenuCount: 14 },
+  admin: { userId: 2, sideMenuCount: 13 },
   projectManager: {
     userId: 3,
     sideMenuCount: 9,
@@ -18,8 +18,8 @@ export const CRM_ROLES = {
 /** Mật khẩu gõ thử để kiểm ô Password che ký tự (CRM_LOGIN_TC_002 mục 5) — không dùng để đăng nhập */
 export const MASK_CHECK_PASSWORD = 'Abc12345';
 
-/** Hình thái cookie `autologin` (PHP serialize) — `key` đúng 16 ký tự hex */
-export const REMEMBER_COOKIE_SHAPE = /^a:2:\{s:7:"user_id";s:\d+:"\d+";s:3:"key";s:16:"[0-9a-f]{16}";\}$/;
+/** Hình thái cookie `autologin` (JSON, từ Perfex 3.4) — `key` đúng 64 ký tự hex */
+export const REMEMBER_COOKIE_SHAPE = /^\{"user_id":"\d+","key":"[0-9a-f]{64}"\}$/;
 
 export interface EmailVariant {
   code: string;
