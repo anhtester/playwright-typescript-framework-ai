@@ -22,8 +22,8 @@ Sau báo cáo chat, **soạn báo cáo bàn giao gửi Slack** kênh `#project-c
 
 **How to apply:** ⚠️ `CLAUDE.md` của **repo này chưa có** mục Slack (đã kiểm 03-10-2026). Vẫn coi là bước cuối của bàn giao: kết thúc mỗi tác vụ automation bằng câu hỏi ngắn kèm bản nháp *"Gửi bản này lên #project-crm nhé?"* — gửi là hành động ra ngoài nên **luôn chờ user đồng ý**.
 
-## 3. Nhắc commit & push
-Sau mỗi thay đổi, **nhắc user commit và push** (CLAUDE.md repo cha ghi rõ). Agent **không** tự chạy lệnh git làm đổi trạng thái code (`pull`, `checkout`, `merge`, `rebase`, `reset`) — chỉ được `status` / `diff` / `log`. Nhắc thêm: **không commit `.env`**.
+## 3. Tự commit & push
+User chốt 23-12-2026: *"Luôn commit push khỏi hỏi"* → xong việc và kiểm tra đạt thì agent **tự commit và push lên `main`**, không hỏi, chỉ `git add` đúng file của việc mình làm. Vẫn **không** tự chạy `pull`, `checkout`, `merge`, `rebase`, `reset`; **không commit `.env`**.
 
 ## 4. File bàn giao phải nằm trong repo
 Tài liệu, báo cáo, file sinh ra cho user → lưu **trong repo** (thư mục phù hợp: `docs/…`, `reports/…`), không để mỗi ở scratchpad `AppData\Local\Temp\claude\...`.
